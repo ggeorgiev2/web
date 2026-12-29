@@ -5,18 +5,17 @@ The static site at https://meritometrics.com. It is hosted on Cloudflare Pages, 
 
 ## Publish
 
-From a clean checkout of `main`, with `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and
-`CLOUDFLARE_ACCOUNT_ID` in the environment:
+With `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID` in the environment:
 
 ```bash
-rm -rf /tmp/meritometrics-site && mkdir /tmp/meritometrics-site
-git archive main | tar -x -C /tmp/meritometrics-site
-rm /tmp/meritometrics-site/README.md
-npx wrangler pages deploy /tmp/meritometrics-site --project-name=meritometrics --branch=main
+./deploy.sh
 ```
+
+It uploads what is committed on `main`, not the working files.
 
 ## Domain
 
 DNS for meritometrics.com is on Cloudflare. The bare domain and `www` are custom domains of the
-Pages project. Pages serves `terms.html` and `privacy.html` at `/terms` and `/privacy`, and
-redirects the `.html` addresses there.
+Pages project, and [functions/_middleware.js](functions/_middleware.js) redirects `www` to the bare
+domain. Pages serves `terms.html` and `privacy.html` at `/terms` and `/privacy`, and redirects the
+`.html` addresses there.
