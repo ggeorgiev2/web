@@ -17,5 +17,9 @@ It uploads what is committed on `main`, not the working files.
 
 DNS for meritometrics.com is on Cloudflare. The bare domain and `www` are custom domains of the
 Pages project, and [functions/_middleware.js](functions/_middleware.js) redirects `www` to the bare
-domain. Pages serves `terms.html` and `privacy.html` at `/terms` and `/privacy`, and redirects the
+domain. The same middleware sends `X-Robots-Tag: noindex` when the host ends in `.pages.dev`.
+Pages serves `terms.html` and `privacy.html` at `/terms` and `/privacy`, and redirects the
 `.html` addresses there.
+
+After a successful upload, `deploy.sh` posts `https://meritometrics.com/`, `/privacy`, and `/terms`
+to IndexNow. The key file is `/3257caf06a999c2af0c522a7c6e95911.txt`.
